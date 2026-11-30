@@ -100,11 +100,11 @@ class ResultPage extends StatelessWidget {
     // Speed conversions
 
     if (from == 'KPH' && to == 'MPH') {
-      return number / 1.609344;
+      return number / 1.609;
     }
 
     if (from == 'MPH' && to == 'KPH') {
-      return number * 1.609344;
+      return number * 1.609;
     }
 
     return number;
