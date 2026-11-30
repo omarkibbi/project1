@@ -1,21 +1,51 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'converter.dart';
+import 'settings.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+  final bool isDarkMode;
+  final Function(bool) changeTheme;
+
+  const HomePage(
+      this.isDarkMode,
+      this.changeTheme, {
+        super.key,
+      });
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      appBar: AppBar(
+        actions: [
+          IconButton(
+            icon: Icon(Icons.settings),
+            iconSize: 28,
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => SettingsPage(
+                    isDarkMode: isDarkMode,
+                    changeTheme: changeTheme,
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.all(25),
+
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment:
+            CrossAxisAlignment.stretch,
+
             children: [
-              SizedBox(height: 70),
+              SizedBox(height: 15),
 
               Text(
                 'ConversionApp',
@@ -23,13 +53,11 @@ class HomePage extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 32,
                   fontWeight: FontWeight.bold,
-                  color: Colors.white,
                 ),
               ),
 
               SizedBox(height: 70),
 
-              // Currency button
               OutlinedButton(
                 onPressed: () {
                   Navigator.push(
@@ -52,7 +80,6 @@ class HomePage extends StatelessWidget {
 
               SizedBox(height: 20),
 
-              // Length button
               OutlinedButton(
                 onPressed: () {
                   Navigator.push(
@@ -75,7 +102,6 @@ class HomePage extends StatelessWidget {
 
               SizedBox(height: 20),
 
-              // Weight button
               OutlinedButton(
                 onPressed: () {
                   Navigator.push(
@@ -98,7 +124,6 @@ class HomePage extends StatelessWidget {
 
               SizedBox(height: 20),
 
-              // Speed button
               OutlinedButton(
                 onPressed: () {
                   Navigator.push(
